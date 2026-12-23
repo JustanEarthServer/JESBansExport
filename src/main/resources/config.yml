@@ -1,0 +1,31 @@
+interval-minutes: 5
+
+# from the server folder. dynmap serves this one at legacymap.jes.earth/bans/bans.json
+file: "plugins/dynmap/web/bans/bans.json"
+
+# upper/lower case doesnt matter in any of these. keep the quotes, [Something] breaks without them
+# not exported if the reason contains one of these
+hide-reasons:
+  - "[Something]"
+
+# not exported if this is the whole reason
+hide-exact:
+  - "test"
+  - "testing"
+  - "1 second test"
+
+# if the reason contains "from", the whole reason becomes "to". first match wins
+replace-reasons:
+  - from: "some long reason"
+    to: "Short reason"
+
+messages:
+  prefix: "<aqua>JES <dark_gray>» "
+  written: "<green>Updated bans.json, <yellow><rows></yellow> punishments of <yellow><players></yellow> players."
+  unchanged: "<blue>Nothing changed, bans.json is up to date."
+  empty: "<red>0 punishments to export, kept the old file."
+  failed: "<red>Export failed (<error>), kept the old file."
+  busy: "<red>An export is already running."
+  reloaded: "<green>Reloaded, exporting every <yellow><minutes></yellow> min."
+  reload-failed: "<red>config.yml is broken, still using the old settings. Check console."
+  usage: "<blue>Usage: <yellow>/bansexport \\<now|reload>"

@@ -1,0 +1,21 @@
+name: JESBansExport
+description: $description
+version: '${version}'
+
+main: dev.ciel.JESBansExport.JESBansExport
+api-version: '26.2'
+depend: [LiteBans]
+
+authors: [ Ciel ]
+website: https://jes.earth/
+
+commands:
+  bansexport:
+    description: Update the public bans.json
+    usage: /bansexport <now|reload>
+    permission: jesbansexport.admin
+
+permissions:
+  jesbansexport.admin:
+    description: Use /bansexport
+    default: op
